@@ -1,0 +1,40 @@
+<div class="rooms-page">
+  <div class="header">
+    <h2>Комнаты</h2>
+    <button (click)="openAddRoomModal()">+ Создать комнату</button>
+  </div>
+  <div class="rooms-list">
+    <div class="room-card" *ngFor="let room of rooms">
+      <div class="room-image">
+        <i class="bi bi-door-open-fill"></i>
+      </div>
+      <div class="room-name">{{ room.name }}</div>
+      <div class="room-actions">
+        <button class="join-btn" (click)="joinRoom(room)">Присоединиться</button>
+        <button class="delete-btn" (click)="deleteRoom(room)">Удалить</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" *ngIf="showAddRoomModal">
+    <div class="modal">
+      <h3>Создать новую комнату</h3>
+      <form #roomForm="ngForm" (ngSubmit)="addRoom(roomForm)" novalidate>
+        <input name="roomName" type="text" placeholder="Название комнаты"
+               required
+               minlength="2"
+               maxlength="50"
+               [(ngModel)]="newRoomName"
+               #roomName="ngModel"/>
+        <small class="error" *ngIf="roomName.invalid && (roomForm.submitted || roomName.touched)">
+          <span *ngIf="roomName.errors?.['required']">Название обязательно</span>
+          <span *ngIf="roomName.errors?.['minlength']">Минимум 2 символа</span>
+          <span *ngIf="roomName.errors?.['maxlength']">Максимум 50 символов</span>
+        </small>
+        <div class="modal-buttons">
+          <button type="submit" [disabled]="roomForm.invalid">Создать</button>
+          <button type="button" (click)="closeAddRoomModal()">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

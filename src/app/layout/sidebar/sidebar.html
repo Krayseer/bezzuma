@@ -1,0 +1,30 @@
+<aside class="sidebar">
+  <div class="brand-container">
+    <div class="brand" routerLink="">
+      <div class="logo">
+        <i class="bi bi-stack"></i>
+      </div>
+      <span class="brand-name">БеZZума</span>
+    </div>
+    <button class="theme-toggle" (click)="toggleTheme()">
+      <i class="bi bi-sun-fill sun-icon"></i>
+      <i class="bi bi-moon-fill moon-icon"></i>
+      <span class="toggle-thumb" [class.dark]="dark"></span>
+    </button>
+  </div>
+
+  <nav class="menu">
+    <a routerLink="/rooms" routerLinkActive="active" class="menu-item">
+      <i class="bi bi-grid-1x2-fill"></i>
+      <span>Комнаты</span>
+    </a>
+    <a routerLink="/chat" routerLinkActive="active" class="menu-item">
+      <i class="bi bi-chat-dots-fill"></i>
+      <span>Чат</span>
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" class="menu-item">
+      <i class="bi bi-person-badge-fill"></i>
+      <span>Профиль</span>
+    </a>
+  </nav>
+</aside>

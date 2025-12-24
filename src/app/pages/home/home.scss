@@ -1,0 +1,60 @@
+.placeholder {
+  gap: 2rem;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  flex-direction: column;
+
+  .welcome {
+    h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      color: var(--text-muted);
+    }
+  }
+
+  .feature-cards {
+    gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .card {
+      gap: 0.5rem;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      cursor: default;
+      border-radius: 12px;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.3s ease;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-md);
+
+      i {
+        font-size: 2rem;
+        color: var(--accent);
+      }
+
+      span {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-main);
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+    }
+  }
+}
