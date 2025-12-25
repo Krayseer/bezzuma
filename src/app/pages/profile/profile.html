@@ -1,0 +1,70 @@
+<div class="profile-page">
+  <h2>Профиль пользователя</h2>
+  <form (ngSubmit)="submitForm(profileForm)" #profileForm="ngForm" novalidate>
+    <div class="form-group avatar-group">
+      <label for="avatar">Аватар</label>
+      <div class="avatar-wrapper" (click)="avatarInput.click()">
+        <div class="avatar-preview" *ngIf="avatarPreview; else emptyAvatar">
+          <img [src]="avatarPreview" alt="Avatar Preview" />
+        </div>
+        <ng-template #emptyAvatar>
+          <div class="avatar-placeholder">
+            <i class="bi bi-person-fill"></i>
+          </div>
+        </ng-template>
+        <div class="camera-overlay">
+          <i class="bi bi-camera-fill"></i>
+        </div>
+      </div>
+      <input #avatarInput
+             id="avatar" name="avatar" type="file"
+             accept=".png,.jpg,.jpeg"
+             (change)="handleAvatarChange($event)"
+             hidden/>
+    </div>
+
+    <div class="form-group">
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text"
+             [(ngModel)]="user.name"
+             required
+             minlength="2"
+             maxlength="50"
+             placeholder="Введите имя"
+      />
+      <small *ngIf="profileForm.submitted && profileForm.controls['name']?.invalid">
+        Имя должно быть от 2 до 50 символов
+      </small>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="user.email"
+        required
+        placeholder="Введите email"
+      />
+      <small *ngIf="profileForm.submitted && profileForm.controls['email']?.invalid">
+        Укажите корректный email
+      </small>
+    </div>
+    <div class="form-group">
+      <label for="password">Пароль</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="user.password"
+        required
+        minlength="6"
+        placeholder="Введите пароль"
+      />
+      <small *ngIf="profileForm.submitted && profileForm.controls['password']?.invalid">
+        Пароль должен быть не менее 6 символов
+      </small>
+    </div>
+    <button type="submit">Сохранить</button>
+  </form>
+</div>
